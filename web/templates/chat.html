@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Estate Demo Chat</title>
+    <style>
+      :root {
+        --bg: #f5f0e8;
+        --panel: #fffaf2;
+        --line: #d3c5ae;
+        --text: #2e241a;
+        --accent: #25695c;
+        --accent-strong: #17483f;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: radial-gradient(circle at top, #fff6e8, var(--bg));
+        color: var(--text);
+      }
+      .shell {
+        max-width: 900px;
+        margin: 40px auto;
+        background: rgba(255, 250, 242, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 18px 50px rgba(46, 36, 26, 0.12);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 2rem;
+      }
+      #messages {
+        min-height: 380px;
+        max-height: 380px;
+        overflow-y: auto;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        background: white;
+      }
+      .message {
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        line-height: 1.4;
+        white-space: pre-wrap;
+      }
+      .user {
+        background: #efe1c6;
+      }
+      .assistant {
+        background: #e8f1ed;
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 72px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        padding: 14px;
+        font: inherit;
+      }
+      button {
+        border: 0;
+        border-radius: 16px;
+        background: var(--accent);
+        color: white;
+        padding: 0 20px;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--accent-strong);
+      }
+      #status {
+        margin-top: 12px;
+        color: var(--accent-strong);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <h1>Australian Real Estate Demo</h1>
+      <div id="messages"></div>
+      <form id="chat-form">
+        <textarea id="prompt" placeholder="Ask about listings or mortgage estimates..."></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div id="status"></div>
+    </div>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+  </body>
+  </html>

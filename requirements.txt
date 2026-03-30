@@ -1,0 +1,5 @@
+azure-functions
+flask
+gunicorn
+python-dotenv
+requests

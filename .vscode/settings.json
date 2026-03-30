@@ -1,0 +1,11 @@
+{
+    "azureFunctions.deploySubpath": ".",
+    "azureFunctions.scmDoBuildDuringDeployment": true,
+    "azureFunctions.pythonVenv": ".venv314",
+    "azureFunctions.projectLanguage": "Python",
+    "azureFunctions.projectRuntime": "~4",
+    "debug.internalConsoleOptions": "neverOpen",
+    "azureFunctions.projectLanguageModel": 2,
+    "appService.defaultWebAppToDeploy": "/subscriptions/6f38efb3-280a-40a3-bb57-1a5f5a9f01dc/resourceGroups/appsvc_linux_australiaeast_basic/providers/Microsoft.Web/sites/dipdemoRealestateAppAgent",
+    "appService.deploySubpath": "."
+}
