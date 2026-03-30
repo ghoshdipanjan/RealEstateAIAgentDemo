@@ -10,6 +10,7 @@ app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 
 
 def json_response(body: dict, status_code: int = 200) -> func.HttpResponse:
+    """Return a JSON HTTP response with the provided body and status code."""
     return func.HttpResponse(
         body=json.dumps(body),
         status_code=status_code,
@@ -19,11 +20,13 @@ def json_response(body: dict, status_code: int = 200) -> func.HttpResponse:
 
 @app.route(route="listings", methods=["GET"])
 def listings(req: func.HttpRequest) -> func.HttpResponse:
+    """Return the static property catalog used by the demo agent."""
     return json_response({"listings": get_all_listings()})
 
 
 @app.route(route="mortgage", methods=["POST"])
 def mortgage(req: func.HttpRequest) -> func.HttpResponse:
+    """Return a mortgage estimate for a property id or explicit home price."""
     try:
         payload = req.get_json()
     except ValueError:
@@ -33,6 +36,8 @@ def mortgage(req: func.HttpRequest) -> func.HttpResponse:
     home_price = payload.get("home_price")
 
     if property_id:
+        # When a property is selected from the listings, derive the price from
+        # the catalog so the client does not need to resend it.
         listing = get_listing_by_id(property_id)
         if listing is None:
             return json_response(
@@ -48,6 +53,8 @@ def mortgage(req: func.HttpRequest) -> func.HttpResponse:
         )
 
     try:
+        # The mortgage service owns validation and amortization math so the
+        # HTTP route stays thin and focused on request/response handling.
         estimate = build_mortgage_estimate(
             property_id=property_id,
             home_price=home_price,
